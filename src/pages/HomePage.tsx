@@ -2,51 +2,94 @@ import { useState } from "react"
 import { portfolioData } from "../data/data"
 import type { Project } from "../types/types"
 import { Button } from "../components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import ProjectCard from "@/components/ProjectCard"
 import { Separator } from "@/components/ui/separator"
-import { GithubIcon } from "lucide-react"
 import ProjectInfo from "@/components/ProjectInfo"
 
 
 export default function HomePage() {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
-    const featuredProjects = portfolioData.projects.filter(p => p.featured)
-    const otherProjects = portfolioData.projects.filter(p => !p.featured)
+    const projects = portfolioData.projects;
+
+    function scrollTo(id: string) {
+        const target = document.getElementById(id);
+        if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    function toggleTheme() {
+        if (document.documentElement.classList.contains("dark"))
+            document.documentElement.classList.remove("dark");
+        else
+            document.documentElement.classList.add("dark");
+    }
 
     return (
-        <div className="w-full min-h-screen bg-linear-to-br from-background via-muted to-background text-foreground">
-            {/* Header */}
-            <header className="sticky top-0 z-50 border-b backdrop-blur">
-                <nav className="mx-auto flex items-center justify-center px-6 py-4">
-                    <div className="flex gap-6 text-sm">
-                        <Button asChild className="px-12 rounded-full">
-                            <a href="#projects">Projects</a>
+        <div className="relative w-full min-h-screen bg-linear-to-b from-muted to-background text-foreground">
+            {/* // BG */}
+            <div className="fixed inset-0 w-full h-screen">
+                <div
+                    className="absolute rounded-full bg-accent/50 shadow-accent/50 shadow-2xl -translate-x-1/2"
+                    style={{ width: "480px", height: "480px", left: "50%", top: "-30%" }}></div>
+            </div>
+
+            {/* // Over BG */}
+            <div className="absolute left-0 top-0 w-full min-h-screen">
+                {/* Header */}
+                <header className="sticky top-0 z-50 border-b backdrop-blur">
+                    {/* <nav className="mx-auto flex items-center justify-center px-6 py-4">
+                        <div className="flex gap-6 text-sm">
+                            <Button asChild className="px-12 rounded-full" onClick={() => scrollTo("about")}>
+                                About
+                            </Button>
+                            <Button asChild className="px-12 rounded-full" onClick={() => scrollTo("projects")}>
+                                Projects
+                            </Button>
+                        </div>
+                    </nav> */}
+                </header>
+
+                {/* Hero */}
+                <section id="about" className="h-screen flex flex-col px-4 gap-8 items-center justify-center py-30 bg-liear-to-b from-muted to-background">
+                    <h2 className="text-4xl text-center mt-auto">
+                        Mohcine AMANZOUL
+                    </h2>
+
+                    <h1 className="mb-6 text-4xl md:text-5xl font-bold text-center">
+                        Fullstack Web Developer
+                    </h1>
+
+                    <p className="font-light tracking-widest text-lg md:text-2xl text-center opacity-80">
+                        Based in Morocco, a full-stack developer passionate about programming from a young age.
+                        Building modern, scalable applications with React, Next.js, and Laravel.
+                        {/* currently focused on React, Next.js, and Laravel. */}
+                        {/* I build clean web applications and focused game experiences using
+                        modern tools. */}
+                    </p>
+
+                    <div className="flex gap-4 items-center">
+                        <Button size={"icon"} className="rounded-full" asChild>
+                            <a href={portfolioData.socialLinks.github} target="_blank">
+                                <i className="bi-github"></i>
+                            </a>
                         </Button>
-                        <Button asChild className="px-12 rounded-full">
-                            <a href="#contact">Contact</a>
+                        <Button size={"icon"} className="rounded-full" asChild>
+                            <a href={portfolioData.socialLinks.email} target="_blank">
+                                <i className="bi-envelope"></i>
+                            </a>
                         </Button>
                     </div>
-                </nav>
-            </header>
 
-            <div className="max-w-6xl mx-auto flex flex-col gap-8 px-4">
-                {/* Hero */}
-                <section
-                    className="relative overflow-hidden px-6 py-50 rounded-2xl mt-8 flex flex-col gap-8 items-center justify-center bg-linear-to-br from-accent via-foreground to-foreground text-background">
-
-                    {/* // some shapes */}
-                    <div className="rounded-full bg-accent/50 absolute" style={{ left: "-10%", top: "-10%", width: "256px", height: "256px" }}></div>
-                    {/* <div className="rounded-full bg-accent/50 absolute" style={{ left: "90%", top: "80%", width: "256px", height: "256px" }}></div> */}
-
-                    <h1 className="mb-6 text-4xl md:text-5xl font-bold text-center text-shadow-md text-shadow-accent">
-                        Fullstack Developer & Indie Game Dev
-                    </h1>
-                    <p className="max-w-xl font-light text-muted tracking-widest text-lg md:text-2xl text-center opacity-80">
-                        I build clean web applications and focused game experiences using
-                        modern tools.
-                    </p>
+                    <div className="flex items-center justify-center mt-auto">
+                        <Button className="px-20 py-8 rounded-full text-lg tracking-widest shadow-accent shadow-md cursor-pointer" size={"lg"}
+                            onClick={() => scrollTo("projects")}
+                        >
+                            Projects
+                            <i className="bi bi-caret-down-fill mr-4"></i>
+                        </Button>
+                    </div>
 
                     {/* <div className="flex items-center justify-center gap-4 md:gap-8 mt-10">
                         {
@@ -59,77 +102,68 @@ export default function HomePage() {
 
                 <Separator />
 
-                {/* Featured Projects */}
-                <section id="projects" className="py-20">
-                    <h2 className="mb-12 text-2xl font-semibold text-center">Featured Projects</h2>
+                {/* Projects */}
+                <InnerContainer>
+                    <section id="projects" className="py-20">
+                        <h2 className="mb-12 text-2xl font-semibold text-center tracking-widest flex items-center gap-4">
+                            <i className="bi bi-circle-fill text-accent/80 text-xs"></i>
+                            Projects ({projects.length})
+                            {/* <i className="bi bi-circle-fill text-accent text-sm"></i> */}
+                        </h2>
 
-                    <div className="flex flex-col gap-16">
-                        {featuredProjects.map((project, index) => (
-                            <ProjectCard
-                                key={project.id}
-                                project={project}
-                                align={index % 2 === 0 ? "left" : "right"}
-                                onClick={() => setSelectedProject(project)}
-                            />
-                        ))}
+                        <div className="flex flex-col gap-16">
+                            {projects.map((project, index) => (
+                                <ProjectCard
+                                    key={project.id}
+                                    project={project}
+                                    align={index % 2 === 0 ? "left" : "right"}
+                                    onClick={() => setSelectedProject(project)}
+                                />
+                            ))}
+                        </div>
+                    </section>
+                </InnerContainer>
+
+                <InnerContainer classes="py-10 justify-center items-center">
+                    <Button variant={"outline"} onClick={() => scrollTo("about")} className="w-fit px-10 py-4">
+                        Go Up
+                        <i className="bi bi-arrow-up-circle mr-4"></i>
+                    </Button>
+                </InnerContainer>
+
+                {/* Footer */}
+                <footer className="border-t px-4 md:px-8 py-6 text-center text-sm bg-muted text-muted-foreground flex items-center justify-between">
+                    <Button variant={"link"} className="text-muted-foreground text-sm font-normal px-0" onClick={toggleTheme}>
+                        Toggle Theme
+                    </Button>
+
+                    <p>
+                        © {new Date().getFullYear()} — Personal Portfolio
+                    </p>
+                </footer>
+
+                {/* ProjectInfo backdrop */}
+                {selectedProject && (
+                    <div className="fixed inset-0 z-50 bg-black/40">
+
                     </div>
-                </section>
-
-                <Separator />
-
-                {/* Other Projects */}
-                <section className="py-20">
-                    <h2 className="mb-12 text-2xl font-semibold text-center">Other Projects</h2>
-
-                    <div className="grid gap-12 md:grid-cols-2">
-                        {otherProjects.map(project => (
-                            <ProjectCard
-                                key={project.id}
-                                project={project}
-                                align="center"
-                                onClick={() => setSelectedProject(project)}
-                            />
-                        ))}
-                    </div>
-                </section>
-
-                <Separator />
-
-                {/* Contact */}
-                <section id="contact" className="py-20">
-                    <h2 className="mb-6 text-2xl font-semibold text-center">Contact</h2>
-                    <div className="flex gap-6 text-sm items-center justify-center rounded-lg bg-muted p-10 border">
-                        <Button asChild>
-                            <a href={portfolioData.socialLinks.github}>
-                                <i className="bi bi-github mr-2"></i>
-                                GitHub
-                            </a>
-                        </Button>
-                        <Button asChild>
-                            <a href={portfolioData.socialLinks.email}>
-                                <i className="bi bi-envelope-at mr-2"></i>
-                                Email
-                            </a>
-                        </Button>
-                    </div>
-                </section>
+                )}
+                <ProjectInfo
+                    project={selectedProject}
+                    open={!!selectedProject}
+                    onOpenChange={(open) => !open && setSelectedProject(null)}
+                />
             </div>
+        </div>
+    )
+}
 
-            {/* Footer */}
-            <footer className="border-t py-6 text-center text-sm bg-muted text-muted-foreground">
-                © {new Date().getFullYear()} — Personal Portfolio
-            </footer>
-
-            {/* ProjectInfo placeholder */}
-            {selectedProject && (
-                <div className="fixed inset-0 z-50 bg-black/40">
-                    <ProjectInfo
-                        project={selectedProject}
-                        open={!!selectedProject}
-                        onOpenChange={(open) => !open && setSelectedProject(null)}
-                    />
-                </div>
-            )}
+function InnerContainer({ children, classes }: {
+    children: React.ReactNode, classes?: string,
+}) {
+    return (
+        <div className={`max-w-6xl mx-auto flex flex-col gap-8 px-4 ${classes}`}>
+            {children}
         </div>
     )
 }

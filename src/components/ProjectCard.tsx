@@ -9,7 +9,7 @@ type ProjectCardProps = {
 }
 
 export default function ProjectCard({ project, align, onClick }: ProjectCardProps) {
-    const firstMedia = project.media[0]
+    const firstMedia = project.media[0];
 
     return (
         <Card
@@ -19,8 +19,7 @@ export default function ProjectCard({ project, align, onClick }: ProjectCardProp
                 align === "left" && "self-start",
                 align === "right" && "self-end",
                 align === "center" && "mx-auto",
-                project.featured ? "border-0 shadow-accent shadow-md bg-linear-to-br bg-accent via-foreground to-foreground" :
-                "bg-foreground"
+                project.featured && "border-b-2 border-b-accent/50"
             ].join(" ")}
             onClick={onClick}
         >
@@ -34,13 +33,20 @@ export default function ProjectCard({ project, align, onClick }: ProjectCardProp
                 )}
 
                 <div className="space-y-4 py-4">
-                    <h3 className="text-lg font-semibold text-background">{project.title}</h3>
+                    <h3 className="text-lg font-semibold">{project.title}</h3>
 
-                    <p className="text-sm text-muted line-clamp-3">
+                    <p className="text-sm line-clamp-3">
                         {project.content}
                     </p>
 
                     <div className="flex flex-wrap gap-2">
+                        {project.featured &&
+                            <span
+                                className="rounded-full border border-accent px-3 py-1 text-xs font-semibold bg-muted text-muted-foreground"
+                            >
+                                featured
+                            </span>
+                        }
                         {project.tags.map(tag => (
                             <span
                                 key={tag}

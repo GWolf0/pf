@@ -21,7 +21,8 @@ export const portfolioData: PortfolioData = {
             title: "The Project Title",
             content: "The content.",
             media: [
-
+                "test.jpg",
+                "test.jpg",
             ],
             tags: ["tag1", "tag2", "tag3"],
             github: "#",
@@ -33,7 +34,8 @@ export const portfolioData: PortfolioData = {
             title: "The Project Title",
             content: "The content.",
             media: [
-
+                "test.jpg",
+                "test.jpg",
             ],
             tags: ["tag1", "tag2", "tag3"],
             github: "#",

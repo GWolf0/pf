@@ -1,5 +1,5 @@
 import React from "react"
-import { Sheet, SheetContent } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { Project } from "@/types/types"
@@ -28,16 +28,9 @@ function ProjectInfo({ project, open, onOpenChange }: ProjectInfoProps) {
             >
                 <div className="flex h-full flex-col">
                     {/* Header */}
-                    <div className="flex items-center justify-between border-b px-6 py-4">
-                        <h2 className="text-xl font-semibold">{project.title}</h2>
-                        {/* <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => onOpenChange(false)}
-                        >
-                            ✕
-                        </Button> */}
-                    </div>
+                    <SheetHeader>
+                        <SheetTitle>{project.title}</SheetTitle>
+                    </SheetHeader>
 
                     {/* Content */}
                     <div className="flex-1 overflow-y-auto overflow-x-hidden px-6 py-8">
