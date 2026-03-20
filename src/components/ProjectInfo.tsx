@@ -37,10 +37,13 @@ function ProjectInfo({ project, open, onOpenChange }: ProjectInfoProps) {
                         {/* Media */}
                         <div className="mb-8">
                             <Carousel className="w-full max-w-[300px] md:max-w-6xl mx-auto">
-                                <CarouselContent>
+
+                                <CarouselContent className="h-[480px]">
                                     {media.map((item, index) => (
                                         <CarouselItem key={index}>
-                                            <div className="overflow-hidden rounded-xl border">
+
+                                            <div className="overflow-hidden rounded-xl border h-full flex items-center justify-center bg-black/5">
+
                                                 {item.endsWith("mp4") ? (
                                                     <video
                                                         src={`${portfolioData.mediaRoot}/${item}`}
@@ -48,17 +51,19 @@ function ProjectInfo({ project, open, onOpenChange }: ProjectInfoProps) {
                                                         autoPlay
                                                         muted
                                                         loop
-                                                        className="w-full"
+                                                        className="w-full h-full object-contain"
                                                     />
                                                 ) : (
                                                     <img
                                                         src={`${portfolioData.mediaRoot}/${item}`}
                                                         alt={project.title}
-                                                        className="w-full object-cover"
+                                                        className="w-full h-full object-contain"
                                                         loading="lazy"
                                                     />
                                                 )}
+
                                             </div>
+
                                         </CarouselItem>
                                     ))}
                                 </CarouselContent>

@@ -52,53 +52,55 @@ export default function HomePage() {
                 </header>
 
                 {/* Hero */}
-                <section id="about" className="h-screen flex flex-col px-4 gap-8 items-center justify-center py-30 bg-liear-to-b from-muted to-background">
-                    <h2 className="text-4xl text-center mt-auto">
-                        Mohcine AMANZOUL
-                    </h2>
+                <InnerContainer>
+                    <section id="about" className="h-screen flex flex-col px-4 gap-8 items-center justify-center py-30 bg-liear-to-b from-muted to-background">
+                        <h2 className="text-4xl text-center mt-auto">
+                            Mohcine AMANZOUL
+                        </h2>
 
-                    <h1 className="mb-6 text-4xl md:text-5xl font-bold text-center">
-                        Fullstack Web Developer
-                    </h1>
+                        <h1 className="mb-6 text-4xl md:text-5xl font-bold text-center">
+                            Fullstack Web Developer
+                        </h1>
 
-                    <p className="font-light tracking-widest text-lg md:text-2xl text-center opacity-80">
-                        Based in Morocco, a full-stack developer passionate about programming from a young age.
-                        Building modern, scalable applications with React, Next.js, and Laravel.
-                        {/* currently focused on React, Next.js, and Laravel. */}
-                        {/* I build clean web applications and focused game experiences using
+                        <p className="font-light tracking-widest text-lg md:text-2xl text-center opacity-80">
+                            Based in Morocco, a full-stack developer passionate about programming from a young age.
+                            Building modern, scalable applications with React, Next.js, and Laravel.
+                            {/* currently focused on React, Next.js, and Laravel. */}
+                            {/* I build clean web applications and focused game experiences using
                         modern tools. */}
-                    </p>
+                        </p>
 
-                    <div className="flex gap-4 items-center">
-                        <Button size={"icon"} className="rounded-full" asChild>
-                            <a href={portfolioData.socialLinks.github} target="_blank">
-                                <i className="bi-github"></i>
-                            </a>
-                        </Button>
-                        <Button size={"icon"} className="rounded-full" asChild>
-                            <a href={portfolioData.socialLinks.email} target="_blank">
-                                <i className="bi-envelope"></i>
-                            </a>
-                        </Button>
-                    </div>
+                        <div className="flex gap-4 items-center">
+                            <Button size={"icon"} className="rounded-full" asChild>
+                                <a href={portfolioData.socialLinks.github} target="_blank">
+                                    <i className="bi-github"></i>
+                                </a>
+                            </Button>
+                            <Button size={"icon"} className="rounded-full" asChild>
+                                <a href={portfolioData.socialLinks.email} target="_blank">
+                                    <i className="bi-envelope"></i>
+                                </a>
+                            </Button>
+                        </div>
 
-                    <div className="flex items-center justify-center mt-auto">
-                        <Button className="px-20 py-8 rounded-full text-lg tracking-widest shadow-accent shadow-md cursor-pointer" size={"lg"}
-                            onClick={() => scrollTo("projects")}
-                        >
-                            Projects
-                            <i className="bi bi-caret-down-fill mr-4"></i>
-                        </Button>
-                    </div>
+                        <div className="flex items-center justify-center mt-auto">
+                            <Button className="px-20 py-8 rounded-full text-lg tracking-widest shadow-accent shadow-md cursor-pointer" size={"lg"}
+                                onClick={() => scrollTo("projects")}
+                            >
+                                Projects
+                                <i className="bi bi-caret-down-fill mr-4"></i>
+                            </Button>
+                        </div>
 
-                    {/* <div className="flex items-center justify-center gap-4 md:gap-8 mt-10">
+                        {/* <div className="flex items-center justify-center gap-4 md:gap-8 mt-10">
                         {
                             ["react_logo.png", "next_logo.png", "laravel_logo.png"].map((l, i) => (
                                 <img key={i} src={`/media/logos/${l}`} width={128} className="rounded-full" />
                             ))
                         }
                     </div> */}
-                </section>
+                    </section>
+                </InnerContainer>
 
                 <Separator />
 

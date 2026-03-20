@@ -9,7 +9,7 @@ type ProjectCardProps = {
 }
 
 export default function ProjectCard({ project, align, onClick }: ProjectCardProps) {
-    const firstMedia = project.media[0];
+    const firstMedia = project.media[0].endsWith("mp4") ? project.media[1] : project.media[0];
 
     return (
         <Card
