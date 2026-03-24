@@ -26,7 +26,7 @@ export default function ProjectCard({ project, align, onClick }: ProjectCardProp
             <CardContent>
                 {firstMedia && !firstMedia.endsWith("mp4") && (
                     <img
-                        src={`${portfolioData.mediaRoot}/${firstMedia}`}
+                        src={`./${portfolioData.mediaRoot}/${firstMedia}`}
                         alt={project.title}
                         className="h-56 w-full object-cover rounded-lg"
                     />

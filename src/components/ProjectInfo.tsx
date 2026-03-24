@@ -1,5 +1,4 @@
-import React from "react"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { Project } from "@/types/types"
@@ -16,7 +15,7 @@ function ProjectInfo({ project, open, onOpenChange }: ProjectInfoProps) {
     if (!project) return null
 
     // Video first, then images
-    const media = [...project.media].sort((a, b) =>
+    const media = [...project.media].sort((a) =>
         a.endsWith("mp4") ? -1 : 1
     )
 
@@ -46,16 +45,16 @@ function ProjectInfo({ project, open, onOpenChange }: ProjectInfoProps) {
 
                                                 {item.endsWith("mp4") ? (
                                                     <video
-                                                        src={`${portfolioData.mediaRoot}/${item}`}
+                                                        src={`./${portfolioData.mediaRoot}/${item}`}
                                                         controls
-                                                        autoPlay
+                                                        // autoPlay
                                                         muted
-                                                        loop
+                                                        // loop
                                                         className="w-full h-full object-contain"
                                                     />
                                                 ) : (
                                                     <img
-                                                        src={`${portfolioData.mediaRoot}/${item}`}
+                                                        src={`./${portfolioData.mediaRoot}/${item}`}
                                                         alt={project.title}
                                                         className="w-full h-full object-contain"
                                                         loading="lazy"

@@ -59,15 +59,11 @@ export default function HomePage() {
                         </h2>
 
                         <h1 className="mb-6 text-4xl md:text-5xl font-bold text-center">
-                            Fullstack Web Developer
+                            Full-Stack Web Developer
                         </h1>
 
                         <p className="font-light tracking-widest text-lg md:text-2xl text-center opacity-80">
-                            Based in Morocco, a full-stack developer passionate about programming from a young age.
-                            Building modern, scalable applications with React, Next.js, and Laravel.
-                            {/* currently focused on React, Next.js, and Laravel. */}
-                            {/* I build clean web applications and focused game experiences using
-                        modern tools. */}
+                            Building reliable and scalable web applications with Laravel, React, and modern technologies.
                         </p>
 
                         <div className="flex gap-4 items-center">
@@ -77,7 +73,7 @@ export default function HomePage() {
                                 </a>
                             </Button>
                             <Button size={"icon"} className="rounded-full" asChild>
-                                <a href={portfolioData.socialLinks.email} target="_blank">
+                                <a href={`mailto:${portfolioData.socialLinks.email}`} target="_blank">
                                     <i className="bi-envelope"></i>
                                 </a>
                             </Button>
